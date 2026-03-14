@@ -1,0 +1,40 @@
+module.exports = {
+  apps: [
+    {
+      name: 'quizmaster-backend',
+      cwd: './backend',
+      script: 'node',
+      args: 'build/bin/server.js',
+      env: {
+        PORT: 8000,
+        NODE_ENV: 'production',
+        DB_HOST: '127.0.0.1',
+        DB_PORT: 5432,
+        DB_USER: 'node',
+        DB_PASSWORD: '',
+        DB_DATABASE: 'quizmaster',
+        APP_KEY: 'AFrZExhUz0u9x73nEdT2IHK-KFNaQX65',
+        HOST: '0.0.0.0',
+      },
+      autorestart: true,
+      max_memory_restart: '512M',
+      instances: 1,
+      exec_mode: 'fork',
+    },
+    {
+      name: 'quizmaster-frontend',
+      cwd: '/data/.openclaw/workspace/quizmaster/frontend/.next/standalone/quizmaster/frontend',
+      script: 'node',
+      args: 'server.js',
+      env: {
+        PORT: 3002,
+        NODE_ENV: 'production',
+        HOSTNAME: '0.0.0.0',
+      },
+      autorestart: true,
+      max_memory_restart: '512M',
+      instances: 1,
+      exec_mode: 'fork',
+    },
+  ],
+};
